@@ -1,0 +1,47 @@
+# Extension load test (evidence for canonical/sphinx-stack#645 and #526).
+# Installs docs/requirements.txt plus common downstream extras, then builds the
+# Stack docs once per extension and combined, on Python 3.10-3.14.
+# Disposable test workflow; not intended for upstream.
+name: Extension load matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/ext-matrix]
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    name: py${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install requirements plus extras
+        run: |
+          python3 -VV
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r docs/requirements.txt -r .github/ext-matrix/extras.txt
+          .venv/bin/python -m pip freeze --all | tee pip-freeze-py${{ matrix.python }}.txt
+          .venv/bin/python -m pip check || true
+      - name: Run load test
+        run: .venv/bin/python .github/ext-matrix/run.py
+      - name: Upload results
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ext-results-py${{ matrix.python }}
+          path: |
+            ext-results.json
+            pip-freeze-py${{ matrix.python }}.txt

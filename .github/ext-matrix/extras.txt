@@ -1,0 +1,28 @@
+# Extension load test: packages added on top of docs/requirements.txt.
+# Common downstream additions (survey of 99 public docs/requirements.txt files)
+sphinx-last-updated-by-git
+sphinx-notfound-page
+sphinx-tabs
+sphinx-filtered-toctree
+sphinx-contributor-listing
+sphinx-ubuntu-images
+sphinx-reredirects
+sphinxcontrib-mermaid
+sphinx-structured-toc
+pyyaml
+linkify-it-py
+sphinx-copybutton
+gitpython
+sphinx-new-tab-link
+sphinx-tags
+sphinx-hoverxref
+sphinxcontrib-lightbox2
+sphinx-unified-search
+sphinx-prompt
+matplotlib
+# Curated list linked from sphinx-doc.org (sphinx-extensions.readthedocs.io), not already above
+nbsphinx
+sphinx-autoapi
+sphinx-favicon
+sphinxcontrib-httpdomain
+sphinxemoji
