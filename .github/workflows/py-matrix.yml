@@ -1,0 +1,111 @@
+# Experiment 2 (canonical/sphinx-stack#645): run the Stack's existing checks
+# on Python 3.10-3.14 with the runner OS and requirements held constant.
+# Disposable test workflow; not intended for upstream.
+name: Python version matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/py-matrix]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: py${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Record environment
+        run: |
+          python3 -VV
+          which python3
+          cat /etc/os-release
+
+      # From test-sphinx-stack.yml / automatic-doc-checks.yml (same Make targets)
+      - name: Build docs (make html)
+        id: html
+        run: make -C docs html
+      - name: Record installed packages
+        if: success() || failure()
+        run: |
+          docs/.venv/bin/python -VV
+          docs/.venv/bin/python -m pip freeze --all | tee pip-freeze-py${{ matrix.python }}.txt
+          docs/.venv/bin/python -m pip check || true
+      - name: Inclusive language check (make woke)
+        id: woke
+        if: success() || failure()
+        run: make -C docs woke CONFIRM_SUDO=y
+      - name: Link check (make linkcheck)
+        id: linkcheck
+        if: success() || failure()
+        run: make -C docs linkcheck
+      - name: Spelling check (make spelling)
+        id: spelling
+        if: success() || failure()
+        run: make -C docs spelling CONFIRM_SUDO=y
+      # From markdown-style-checks.yml
+      - name: Markdown lint (make lint-md)
+        id: lintmd
+        if: success() || failure()
+        run: make -C docs lint-md
+      # Allowed to fail upstream as well
+      - name: Styleguide check (make vale, allowed to fail)
+        if: success() || failure()
+        continue-on-error: true
+        run: make -C docs vale
+      - name: Accessibility check (make pa11y, allowed to fail)
+        if: success() || failure()
+        continue-on-error: true
+        run: make -C docs pa11y
+
+      - name: Upload pip freeze
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pip-freeze-py${{ matrix.python }}
+          path: pip-freeze-py${{ matrix.python }}.txt
+
+  # From sphinx-python-dependency-build-checks.yml: build every wheel from
+  # source. Slow, so limited to 3.10 and 3.13.
+  source-build:
+    name: source-build py${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install build dependencies
+        run: |
+          set -ex
+          sudo apt-get --fix-missing update
+          sudo apt-get -y install cargo libxml2-dev libxslt1-dev make rustc \
+            libtiff5-dev libjpeg8-dev libopenjp2-7-dev zlib1g-dev libfreetype6-dev \
+            liblcms2-dev libwebp-dev tcl8.6-dev tk8.6-dev libharfbuzz-dev \
+            libfribidi-dev libxcb1-dev
+      - name: Build Sphinx venv from source
+        working-directory: docs
+        run: |
+          set -ex
+          python3 -VV
+          make install PIPOPTS="--no-binary :all:" || ( cat .venv/pip_install.log && exit 1 )
+          .venv/bin/python -m pip freeze --all
