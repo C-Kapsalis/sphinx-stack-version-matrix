@@ -82,12 +82,17 @@ def resolve_module(cands):
     return None, last
 
 
+CONF = os.path.join(DOCS, "conf.py")
+CONF_ORIG = open(CONF).read()
+GENERATED = ["_autoapi_dummy", "autoapi", "_tags", "_build"]
+
+
 def build(exts, extra_conf=""):
+    # Build inside the real git checkout (sphinx-last-updated-by-git, which
+    # Ulwazi uses when installed, needs git history), then restore conf.py.
     tmp = tempfile.mkdtemp(prefix="extm-")
-    src = os.path.join(tmp, "docs")
-    shutil.copytree(DOCS, src, ignore=shutil.ignore_patterns(".venv", "_build", ".sphinx"))
-    os.makedirs(os.path.join(src, "_autoapi_dummy", "dummy_pkg"), exist_ok=True)
-    with open(os.path.join(src, "_autoapi_dummy", "dummy_pkg", "__init__.py"), "w") as f:
+    os.makedirs(os.path.join(DOCS, "_autoapi_dummy", "dummy_pkg"), exist_ok=True)
+    with open(os.path.join(DOCS, "_autoapi_dummy", "dummy_pkg", "__init__.py"), "w") as f:
         f.write('"""Dummy package for the autoapi load test."""\n\nVALUE = 1\n')
     conf = "\n# --- ext-matrix additions ---\n"
     conf += "exclude_patterns = list(exclude_patterns) + ['_autoapi_dummy']\n"
@@ -95,21 +100,27 @@ def build(exts, extra_conf=""):
         conf += f"extensions.append({e!r})\n"
         conf += NEEDS.get(e, "")
     conf += extra_conf
-    with open(os.path.join(src, "conf.py"), "a") as f:
-        f.write(conf)
     out = {}
-    for builder, cmd in (
-        ("dirhtml", [PY, "-m", "sphinx", "-T", "-W", "--keep-going", "-b", "dirhtml",
-                     "-d", "_build/doctrees", ".", "_build/html"]),
-        ("latex", [PY, "-m", "sphinx", "-T", "-W", "--keep-going", "-b", "latex",
-                   "-d", "_build/doctrees", ".", "_build/latex"]),
-    ):
-        r = subprocess.run(cmd, cwd=src, capture_output=True, text=True, timeout=900)
-        lines = (r.stdout + r.stderr).splitlines()
-        probs = [l.strip() for l in lines if any(k in l for k in ("WARNING", "ERROR", "Error", "Exception", "error:"))]
-        out[builder] = {"rc": r.returncode, "problems": probs[:15],
-                        "tail": lines[-8:] if r.returncode else []}
-    shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        with open(CONF, "w") as f:
+            f.write(CONF_ORIG + conf)
+        for builder, cmd in (
+            ("dirhtml", [PY, "-m", "sphinx", "-T", "-W", "--keep-going", "-b", "dirhtml",
+                         "-d", f"{tmp}/doctrees", ".", f"{tmp}/html"]),
+            ("latex", [PY, "-m", "sphinx", "-T", "-W", "--keep-going", "-b", "latex",
+                       "-d", f"{tmp}/doctrees", ".", f"{tmp}/latex"]),
+        ):
+            r = subprocess.run(cmd, cwd=DOCS, capture_output=True, text=True, timeout=900)
+            lines = (r.stdout + r.stderr).splitlines()
+            probs = [l.strip() for l in lines if any(k in l for k in ("WARNING", "ERROR", "Error", "Exception", "error:"))]
+            out[builder] = {"rc": r.returncode, "problems": probs[:15],
+                            "tail": lines[-8:] if r.returncode else []}
+    finally:
+        with open(CONF, "w") as f:
+            f.write(CONF_ORIG)
+        for g in GENERATED:
+            shutil.rmtree(os.path.join(DOCS, g), ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True)
     return out
 
 
