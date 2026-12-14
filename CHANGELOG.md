@@ -12,6 +12,7 @@
 * Remove extensions deprecated in 2.0
 * Replace remote documentation checks in CI
 * Add default support for the Ulwazi theme
+* Build on Read the Docs with Ubuntu 24.04 and Python 3.13, and run documentation checks with Python 3.13
 
 ### Changed
 
@@ -21,7 +22,8 @@
 * `docs/_templates/header.html` [#650](https://github.com/canonical/sphinx-stack/pull/650)
 * `docs/_templates/footer.html` [#650](https://github.com/canonical/sphinx-stack/pull/650)
 * `README.md` [#603](https://github.com/canonical/sphinx-stack/pull/603)
-* `.github/workflows/automatic-doc-checks.yml` [#642](https://github.com/canonical/sphinx-stack/pull/642)
+* `.readthedocs.yaml` [#XXX](https://github.com/canonical/sphinx-stack/pull/XXX)
+* `.github/workflows/automatic-doc-checks.yml` [#642](https://github.com/canonical/sphinx-stack/pull/642), [#XXX](https://github.com/canonical/sphinx-stack/pull/XXX)
 * `.github/workflows/cla-check.yml` [#606](https://github.com/canonical/sphinx-stack/pull/606), [#648](https://github.com/canonical/sphinx-stack/pull/648)
 * `.github/workflows/check-removed-urls.yml` [#612](https://github.com/canonical/sphinx-stack/pull/#612), [#648](https://github.com/canonical/sphinx-stack/pull/648)
 * `.github/workflows/markdown-style-checks.yml` [#648](https://github.com/canonical/sphinx-stack/pull/648)
