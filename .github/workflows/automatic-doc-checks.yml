@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
+  workflow_dispatch:  # test-only: allow a manual run
 
 env:
   DOCS_DIR: "docs"
