@@ -7,9 +7,9 @@ version: 2
 
 # Set the version of Python and other tools you might need
 build:
-  os: ubuntu-22.04
+  os: ubuntu-24.04
   tools:
-    python: "3.11"
+    python: "3.10"
   jobs:
     post_checkout:
     - git fetch --unshallow || true
@@ -22,6 +22,18 @@ build:
       then
         exit 183;
       fi
+    # --- matrix instrumentation (identical in every cell) ---
+    post_install:
+    - python -VV
+    - cat /etc/os-release
+    - python -m pip --version
+    - python -m pip freeze --all
+    - python -m pip check || true
+    post_build:
+    - echo "MATRIX-HTML-PAGES-BEGIN"
+    - cd "$READTHEDOCS_OUTPUT/html" && find . -name '*.html' | sort
+    - echo "MATRIX-HTML-PAGES-END"
+    - ls -la "$READTHEDOCS_OUTPUT" "$READTHEDOCS_OUTPUT/pdf" || true
 
 # Build documentation in the docs/ directory with Sphinx
 sphinx:
