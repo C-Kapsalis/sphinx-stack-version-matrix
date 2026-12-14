@@ -1,0 +1,94 @@
+# Test-only (canonical/sphinx-stack#667): build real downstream Sphinx Stack projects the way
+# Read the Docs does, on the current default (Ubuntu 22.04, Python 3.11) and the proposed one
+# (Ubuntu 24.04, Python 3.13), then compare. Not intended for upstream.
+name: Downstream builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/downstream-matrix]
+    paths: [".github/downstream/**", ".github/workflows/downstream-builds.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - id: m
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          legs = [{"leg": "current", "runner": "ubuntu-22.04", "python": "3.11"},
+                  {"leg": "proposed", "runner": "ubuntu-24.04", "python": "3.13"}]
+          builds = json.load(open(".github/downstream/repos.json"))["builds"]
+          print("matrix=" + json.dumps({"include": [dict(l, entry=b) for b in builds for l in legs]}))
+          EOF
+
+  build:
+    needs: setup
+    name: ${{ matrix.leg }} | ${{ matrix.entry.repo }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - name: Check out harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: harness
+      - name: Check out ${{ matrix.entry.repo }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: ${{ matrix.entry.repo }}
+          path: target
+          fetch-depth: 0
+          lfs: ${{ matrix.entry.lfs }}
+          submodules: ${{ matrix.entry.submodules && 'recursive' || 'false' }}
+          persist-credentials: false
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install system packages (Sphinx Stack PDF list + project apt_packages)
+        if: matrix.entry.pdf || join(matrix.entry.apt, ' ') != ''
+        env:
+          PDF_PACKAGES: ${{ matrix.entry.pdf && 'latexmk fonts-freefont-otf texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-font-utils texlive-lang-cjk texlive-xetex plantuml xindy tex-gyre dvipng' || '' }}
+          APT_PACKAGES: ${{ join(matrix.entry.apt, ' ') }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $PDF_PACKAGES $APT_PACKAGES > /dev/null
+      - name: Build like Read the Docs
+        env:
+          ENTRY: ${{ toJSON(matrix.entry) }}
+          LEG: ${{ matrix.leg }}
+        run: python3 harness/.github/downstream/build.py
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.leg }}-${{ strategy.job-index }}
+          path: results/
+
+  summarize:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: all
+      - run: python3 .github/downstream/summarize.py all | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summary
+          path: |
+            summary.md
+            summary.json

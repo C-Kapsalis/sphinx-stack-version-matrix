@@ -1,0 +1,61 @@
+# Test-only (canonical/sphinx-stack#668): run the documentation checks of downstream projects
+# that use the Sphinx Stack 3.0 workflow, on ubuntu-24.04 (current) and ubuntu-latest
+# (proposed), with each project's own Python version and Make targets. Not intended for upstream.
+name: Downstream doc checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/downstream-matrix]
+    paths: [".github/downstream/repos.json", ".github/workflows/downstream-doc-checks.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - id: m
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          checks = json.load(open(".github/downstream/repos.json"))["doc_checks"]
+          inc = [{"runner": r, "repo": c["repo"], "python": c["python"], "docs_dir": c["docs_dir"],
+                  "target": t, "make_install_first": c["make_install_first"]}
+                 for c in checks for t in c["targets"] for r in ("ubuntu-24.04", "ubuntu-latest")]
+          print("matrix=" + json.dumps({"include": inc}))
+          EOF
+
+  check:
+    needs: setup
+    name: ${{ matrix.runner }} | ${{ matrix.repo }} | ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.docs_dir }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: ${{ matrix.repo }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Record environment
+        run: |
+          grep PRETTY_NAME /etc/os-release
+          python3 -VV
+      - name: make install
+        if: matrix.make_install_first
+        run: make install
+      - name: make ${{ matrix.target }}
+        run: make ${{ matrix.target }}

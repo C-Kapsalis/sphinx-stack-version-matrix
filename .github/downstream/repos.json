@@ -1,0 +1,1503 @@
+{
+ "builds": [
+  {
+   "repo": "canonical/AI-resources-for-docs",
+   "name": "AI-resources-for-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/anbox-cloud-docs",
+   "name": "anbox-cloud-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/authd",
+   "name": "authd",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/awspub",
+   "name": "awspub",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [
+    "."
+   ],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/canonical-openstack-docs",
+   "name": "canonical-openstack-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/cassandra-operator",
+   "name": "cassandra-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/charmed-hpc-docs",
+   "name": "charmed-hpc-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/charmed-kubeflow-documentation",
+   "name": "charmed-kubeflow-documentation",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/charmlint",
+   "name": "charmlint",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/concierge",
+   "name": "concierge",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/dedicated-snap-store-documentation",
+   "name": "dedicated-snap-store-documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/dns-operators",
+   "name": "dns-operators",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/enterprise-store-docs",
+   "name": "enterprise-store-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/gateway-api-integrator-operator",
+   "name": "gateway-api-integrator-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/hyrum",
+   "name": "hyrum",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/jaime",
+   "name": "jaime",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [
+    "imagemagick"
+   ],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/jimm",
+   "name": "jimm",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/kafka-operator",
+   "name": "kafka-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [
+    "python3 docs/_dev/generate_charm_reference.py",
+    "python3 docs/_dev/generate_statuses.py"
+   ],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/kernel-docs",
+   "name": "kernel-docs",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/kserve-operators",
+   "name": "kserve-operators",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/launchpad-manual",
+   "name": "launchpad-manual",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/livepatch-docs",
+   "name": "livepatch-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/maas",
+   "name": "maas",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/maas-site-manager",
+   "name": "maas-site-manager",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "rtd-docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "rtd-docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/mattermost-k8s-operator",
+   "name": "mattermost-k8s-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/mediawiki-k8s-operator",
+   "name": "mediawiki-k8s-operator",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/microceph",
+   "name": "microceph",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [
+    "bash docs/scripts/fetch-charm-docs.sh"
+   ],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/mlflow-operator",
+   "name": "mlflow-operator",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.13"
+  },
+  {
+   "repo": "canonical/mongo-single-kernel-library",
+   "name": "mongo-single-kernel-library",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/multipass",
+   "name": "multipass",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/mysql-operators",
+   "name": "mysql-operators",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": true,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/nginx-ingress-integrator-operator",
+   "name": "nginx-ingress-integrator-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/notary",
+   "name": "notary",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/observability-stack",
+   "name": "observability-stack",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/opensearch-dashboards-operator",
+   "name": "opensearch-dashboards-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/opensearch-operator",
+   "name": "opensearch-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": true,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/paas-charm",
+   "name": "paas-charm",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.13"
+  },
+  {
+   "repo": "canonical/pebble",
+   "name": "pebble",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/real-time-ubuntu-docs",
+   "name": "real-time-ubuntu-docs",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [
+    "cd docs && make code-archives"
+   ],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/robotics_documentation",
+   "name": "robotics_documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/snap-docs",
+   "name": "snap-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/spark-k8s-bundle",
+   "name": "spark-k8s-bundle",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/sphinx-stack-docs",
+   "name": "sphinx-stack-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/sphinx-unified-search",
+   "name": "sphinx-unified-search",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/steam-snap",
+   "name": "steam-snap",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/test_observer",
+   "name": "test_observer",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/traefik-k8s-operator",
+   "name": "traefik-k8s-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ua-reviewkit",
+   "name": "ua-reviewkit",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-cloud-docs",
+   "name": "ubuntu-cloud-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-for-developers-docs",
+   "name": "ubuntu-for-developers-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.12"
+  },
+  {
+   "repo": "canonical/ubuntu-frame",
+   "name": "ubuntu-frame",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [
+    "git-lfs"
+   ],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": true,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-os-documentation",
+   "name": "ubuntu-os-documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-pro-docs",
+   "name": "ubuntu-pro-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-pro-for-wsl",
+   "name": "ubuntu-pro-for-wsl",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-security-documentation",
+   "name": "ubuntu-security-documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "./conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "./requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/ubuntu-server-documentation",
+   "name": "ubuntu-server-documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/vault-k8s-operator",
+   "name": "vault-k8s-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/wordpress-k8s-operator",
+   "name": "wordpress-k8s-operator",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "canonical/workshop",
+   "name": "workshop",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "juju/juju",
+   "name": "juju",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "juju/terraform-provider-juju",
+   "name": "terraform-provider-juju",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs-rtd/conf.py",
+   "builder": "dirhtml",
+   "W": false,
+   "requirements": [
+    "docs-rtd/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "ubuntu/adsys",
+   "name": "adsys",
+   "rtd_config": "docs/.readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "ubuntu/ubuntu-desktop-documentation",
+   "name": "ubuntu-desktop-documentation",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "ubuntu/ubuntu-hw-support",
+   "name": "ubuntu-hw-support",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  },
+  {
+   "repo": "ubuntu/ubuntu-project-docs",
+   "name": "ubuntu-project-docs",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [
+    "graphviz",
+    "distro-info"
+   ],
+   "pre_install": [],
+   "post_install": [
+    "python tools/auto-mir/render_template.py review --strict",
+    "python tools/auto-mir/render_template.py report --strict"
+   ],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": false,
+   "current_os": "ubuntu-24.04",
+   "current_python": "3.13"
+  },
+  {
+   "repo": "ubuntu/ubuntu-release-notes",
+   "name": "ubuntu-release-notes",
+   "rtd_config": ".readthedocs.yaml",
+   "conf": "docs/conf.py",
+   "builder": "dirhtml",
+   "W": true,
+   "requirements": [
+    "docs/requirements.txt"
+   ],
+   "pip": [],
+   "apt": [],
+   "pre_install": [],
+   "post_install": [],
+   "pre_build": [],
+   "lfs": false,
+   "submodules": false,
+   "pdf": true,
+   "current_os": "ubuntu-22.04",
+   "current_python": "3.11"
+  }
+ ],
+ "doc_checks": [
+  {
+   "repo": "canonical/charmed-kubeflow-documentation",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/kserve-operators",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/mlflow-operator",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/robotics_documentation",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/spark-k8s-bundle",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "woke",
+    "linkcheck"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/sphinx-stack-docs",
+   "workflow": "local",
+   "python": "3.10",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke",
+    "lint-md"
+   ],
+   "make_install_first": false
+  },
+  {
+   "repo": "canonical/workshop",
+   "workflow": "local",
+   "python": "3.11",
+   "docs_dir": "docs",
+   "runs_on": "ubuntu-24.04",
+   "targets": [
+    "spelling",
+    "linkcheck",
+    "woke"
+   ],
+   "make_install_first": true
+  }
+ ]
+}
